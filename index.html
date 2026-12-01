@@ -129,7 +129,7 @@
     .bench-label {
       position: absolute; top: 14px;
       right: calc(3% + var(--bench-w) / 2); transform: translateX(50%);
-      max-width: calc(var(--bench-w) + 40px);
+      max-width: calc(var(--bench-w) + 6px);
       background: rgba(69,26,3,.92); color: #fde68a;
       border: 1.5px solid #f59e0b; border-radius: 999px;
       padding: 3px 10px; font-size: 12px; font-weight: 700;
@@ -494,8 +494,95 @@
     .guide-row .bd { flex: none; width: 22px; text-align: center; font-weight: 800; }
     .guide-tip { font-size: 12px; color: #64748b; background: #f1f5f9; border-radius: 12px; padding: 8px 10px; margin: 10px 0 12px; text-align: left; line-height: 1.5; }
 
+
+    /* ============ หน้าแรกแบบใหม่ ============ */
+    .start-screen { position: absolute; inset: 0; z-index: 40; overflow: hidden; }
+    .start-bg { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 22%, #a7f3d0 0%, #34d399 22%, #059669 48%, #065f46 75%, #022c22 100%); }
+    .rays { position: absolute; left: 50%; top: 20%; width: 260vmax; height: 260vmax; margin: -130vmax 0 0 -130vmax;
+      background: repeating-conic-gradient(rgba(255,255,255,.13) 0 8deg, transparent 8deg 18deg);
+      -webkit-mask: radial-gradient(circle, #000 0, transparent 28%); mask: radial-gradient(circle, #000 0, transparent 28%);
+      animation: spin 90s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #drift-layer span { position: absolute; bottom: -60px; opacity: 0; animation: drift linear infinite; filter: drop-shadow(0 3px 4px rgba(0,0,0,.2)); }
+    @keyframes drift {
+      0% { transform: translateY(0) rotate(0); opacity: 0; }
+      10%, 85% { opacity: .75; }
+      100% { transform: translateY(calc(-100vh - 120px)) rotate(var(--r)); opacity: 0; }
+    }
+    .hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 20%; }
+    .start-sound { position: absolute; z-index: 3; top: calc(10px + var(--safe-t)); right: 12px; width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(255,255,255,.25); border: 1.5px solid rgba(255,255,255,.6); font-size: 18px; }
+    .start-scroll { position: absolute; inset: 0; z-index: 2; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex;
+      padding: calc(10px + var(--safe-t)) 14px calc(16px + var(--safe-b)); }
+    .start-content { margin: auto; width: 100%; max-width: 470px; text-align: center; }
+    .hero { position: relative; height: clamp(140px, 23vh, 200px); }
+    .halo { position: absolute; left: 50%; top: 52%; width: clamp(150px, 25vh, 210px); aspect-ratio: 1; border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, #fefce8 0, #fde047 38%, rgba(253,224,71,0) 70%); animation: haloPulse 2.6s ease-in-out infinite; }
+    @keyframes haloPulse { 50% { transform: translate(-50%, -50%) scale(1.1); } }
+    .hero-char { position: absolute; inset: 0; display: flex; justify-content: center; }
+    .hero-char > div { height: 100%; }
+    .hero-svg { height: 100%; width: auto; display: block; filter: drop-shadow(0 8px 10px rgba(0,0,0,.25)); }
+    .atom { position: absolute; left: 3%; top: 4%; width: clamp(72px, 20vw, 98px); animation: bob 3s ease-in-out infinite; filter: drop-shadow(0 4px 6px rgba(0,0,0,.2)); }
+    .bubble-badge { position: absolute; right: 8%; top: 38%; width: clamp(50px, 14vw, 64px); aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #e0f2fe); border: 2px solid #fff; display: grid; place-items: center;
+      font-size: clamp(24px, 7vw, 32px); box-shadow: 0 6px 14px rgba(0,0,0,.2); animation: bob 3.4s ease-in-out -1.2s infinite; }
+    @keyframes bob { 50% { transform: translateY(-10px) rotate(6deg); } }
+    .logo-title { display: flex; flex-direction: column; align-items: center; margin: 2px 0 12px; }
+    .lt-super { position: relative; z-index: 2; font-size: 12px; letter-spacing: 4px; font-weight: 800; color: #fff;
+      background: #f43f5e; padding: 3px 12px; border-radius: 999px; box-shadow: 0 3px 0 #9f1239; transform: rotate(-3deg); }
+    .lt-main { font-size: clamp(46px, 13.5vw, 66px); font-weight: 800; line-height: 1.25; color: #fde047; margin-top: -2px;
+      text-shadow: 0 3px 0 #eab308, 0 6px 0 #a16207, 0 9px 0 #713f12, 0 16px 22px rgba(0,0,0,.35);
+      animation: titleBounce 3s ease-in-out infinite; }
+    @keyframes titleBounce { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-4px) rotate(1deg); } }
+    .lt-sub { font-size: clamp(21px, 6.2vw, 29px); font-weight: 800; color: #065f46; background: #fff; padding: 3px 18px 5px;
+      border-radius: 14px; box-shadow: 0 5px 0 #047857, 0 12px 20px rgba(0,0,0,.25); transform: rotate(-2deg); margin-top: 4px; }
+    .start-card { background: rgba(255,255,255,.97); border-radius: 26px; padding: 14px 14px 14px; border: 4px solid #fde047;
+      box-shadow: 0 8px 0 rgba(0,0,0,.15), 0 24px 44px rgba(0,0,0,.3); animation: popIn .45s .1s cubic-bezier(.175,.885,.32,1.275) both; }
+    .sc-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-weight: 800; font-size: 13.5px; color: #065f46; margin-bottom: 14px; }
+    .sc-head .warn { font-size: 11px; color: #be123c; background: #ffe4e6; padding: 2px 9px; border-radius: 999px; }
+    .step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px; }
+    .tile { position: relative; background: var(--cl); border: 2px solid var(--c); border-radius: 14px; padding: 12px 2px 6px;
+      box-shadow: 0 3px 0 var(--cd); animation: tilePop .4s cubic-bezier(.175,.885,.32,1.4) both; }
+    @keyframes tilePop { from { transform: scale(0) rotate(-10deg); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .tile .no { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 21px; height: 21px; border-radius: 50%;
+      background: var(--cd); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; border: 2px solid #fff; }
+    .tile .ti { font-size: 19px; letter-spacing: -3px; line-height: 1.2; }
+    .tile .tl { font-size: 10.5px; font-weight: 700; line-height: 1.2; color: #1e293b; margin-top: 2px; }
+    .tile.goal { background: linear-gradient(180deg, #dcfce7, #bbf7d0); }
+    .feat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0 14px; }
+    .feat2 { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 5px 2px; font-size: 10.5px; font-weight: 700; color: #334155; line-height: 1.2; }
+    .feat2 b { display: block; font-size: 18px; line-height: 1.3; }
+    .btn.big { font-size: 24px; padding: 14px; animation: btnPulse 1.8s ease-in-out infinite; }
+    @keyframes btnPulse { 50% { transform: scale(1.03); } }
+    .btn.big:active { animation: none; }
+    .btn.shine { position: relative; overflow: hidden; }
+    .btn.shine::after { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.6), transparent); transform: skewX(-20deg);
+      animation: shine 2.6s ease-in-out infinite; }
+    @keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+    .sub-row { display: flex; gap: 8px; }
+    .start-best { font-size: 12px; color: #64748b; margin-top: 9px; font-weight: 600; }
+    .start-best b { color: #d97706; }
+    @media (max-height: 700px) {
+      .hero { height: 112px; } .lt-main { font-size: 42px; } .lt-sub { font-size: 20px; }
+      .logo-title { margin-bottom: 8px; } .step-grid { gap: 12px 5px; } .tile { padding: 10px 2px 4px; }
+      .feat-row { margin: 10px 0; } .btn.big { font-size: 21px; padding: 11px; }
+    }
+    @media (max-height: 520px) and (orientation: landscape) {
+      .hero { height: 110px; } .lt-main { font-size: 40px; } .logo-title { margin-bottom: 8px; }
+    }
+
+    /* ลมกระโชก */
+    .pop-text.wind { color: #f0f9ff; font-size: clamp(24px, 7vw, 34px); text-shadow: 0 3px 0 #0369a1, 0 0 14px rgba(14,165,233,.9); }
+    #arena.windy .bg svg { animation: windSway 1.6s ease-in-out; }
+    @keyframes windSway { 20% { transform: translateX(-10px) skewX(-2deg); } 50% { transform: translateX(8px) skewX(1.5deg); } 80% { transform: translateX(-4px); } }
+    .shake-cta-warn { background: linear-gradient(180deg, #f59e0b, #d97706) !important; box-shadow: 0 5px 0 #92400e !important; }
+
     @media (prefers-reduced-motion: reduce) {
-      .char-idle, .bg .floaty, .dot.cur, .tap-cta, .boom-emoji, .record { animation: none !important; }
+      .char-idle, .bg .floaty, .dot.cur, .tap-cta, .boom-emoji, .record, .rays, #drift-layer span, .lt-main, .btn.big, .halo, .atom, .bubble-badge { animation: none !important; }
     }
   </style>
 </head>
@@ -513,7 +600,7 @@
       </div>
     </div>
     <div class="top-actions">
-      <button id="btn-sound" class="hbtn dark" onclick="toggleSound()" aria-label="เปิด/ปิดเสียง"><span id="sound-icon">🔊</span></button>
+      <button id="btn-sound" class="hbtn dark" onclick="toggleSound()" aria-label="เปิด/ปิดเสียง"><span id="sound-icon" class="snd-ico">🔊</span></button>
       <button class="hbtn sky" onclick="toggleLeaderboardModal()" aria-label="สถิติ">🏆<span class="lbl">สถิติ</span></button>
       <button class="hbtn amber" onclick="toggleGuideModal()" aria-label="คู่มือ">📋<span class="lbl">คู่มือ</span></button>
     </div>
@@ -768,7 +855,7 @@
     </div>
 
     <div class="desk">
-      <div id="workbench-label" class="bench-label">โต๊ะทดลอง: ว่างเปล่า</div>
+      <div id="workbench-label" class="bench-label">โต๊ะทดลองว่างเปล่า</div>
     </div>
 
     <!-- ไอเทมลอย -->
@@ -782,7 +869,7 @@
     <div id="shaker" class="hidden">
       <div class="shaker-card">
         <h3>🫨 แกว่งขวดเบาๆ 5 นาที!</h3>
-        <p>แตะรัวๆ ที่หน้าจอ (หรือเขย่ามือถือ) ให้ครบ 5 นาที</p>
+        <p>แตะรัวๆ (หรือเขย่ามือถือ) ห้ามหยุด! หยุดเมื่อไหร่ นาฬิกาจะถอยหลัง</p>
         <svg id="shake-bottle" class="shake-bottle" viewBox="0 0 120 140">
           <rect x="34" y="8" width="52" height="18" rx="5" fill="#ef4444" stroke="#991b1b" stroke-width="2.5" />
           <rect x="40" y="24" width="40" height="16" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2.5" />
@@ -803,12 +890,35 @@
   </main>
 
   <!-- ===== หน้าเริ่มเกม ===== -->
-  <div id="screen-start" class="overlay">
-    <div class="panel">
-      <div class="chip">🌿 ห้องแลปธรรมชาติหรรษา 🔬</div>
-      <div class="char-idle" style="position:relative;width:128px;height:140px;margin:4px auto 0">
-        <div style="position:absolute;inset:10px 6px 4px;background:#d1fae5;border-radius:50%;border:2px solid #6ee7b7"></div>
-        <svg viewBox="0 0 220 250" style="position:relative;width:100%;height:100%">
+  <div id="screen-start" class="start-screen">
+    <div class="start-bg">
+      <div class="rays"></div>
+      <div id="drift-layer"></div>
+      <svg class="hills" viewBox="0 0 400 120" preserveAspectRatio="none">
+        <path d="M0,58 Q60,28 120,52 T240,48 T400,40 L400,120 L0,120 Z" fill="#34d399" opacity=".45" />
+        <path d="M0,84 Q80,58 170,80 T330,76 T400,72 L400,120 L0,120 Z" fill="#047857" />
+      </svg>
+    </div>
+    <button class="start-sound" onclick="toggleSound()" aria-label="เปิด/ปิดเสียง"><span class="snd-ico">🔊</span></button>
+    <div class="start-scroll">
+      <div class="start-content">
+        <div class="hero">
+          <div class="halo"></div>
+          <svg class="atom" viewBox="-50 -50 100 100" aria-label="อะตอมไนโตรเจน">
+            <circle r="48" fill="rgba(255,255,255,.18)" />
+            <circle r="25" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.6" stroke-dasharray="3 3" />
+            <circle r="41" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.6" stroke-dasharray="3 3" />
+            <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3s" repeatCount="indefinite" />
+              <circle cx="25" cy="0" r="4.5" fill="#fde047" stroke="#a16207" /><circle cx="-25" cy="0" r="4.5" fill="#fde047" stroke="#a16207" /></g>
+            <g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="6s" repeatCount="indefinite" />
+              <circle cx="41" cy="0" r="4.5" fill="#fde047" stroke="#a16207" /><circle cx="12.7" cy="39" r="4.5" fill="#fde047" stroke="#a16207" />
+              <circle cx="-33.2" cy="24.1" r="4.5" fill="#fde047" stroke="#a16207" /><circle cx="-33.2" cy="-24.1" r="4.5" fill="#fde047" stroke="#a16207" />
+              <circle cx="12.7" cy="-39" r="4.5" fill="#fde047" stroke="#a16207" /></g>
+            <circle r="14" fill="#059669" stroke="#fff" stroke-width="2.5" />
+            <text y="5.5" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Kanit, sans-serif">N</text>
+          </svg>
+          <div class="bubble-badge">🧪</div>
+          <div class="hero-char"><div class="char-idle"><svg viewBox="0 0 220 250" class="hero-svg">
           <ellipse cx="110" cy="240" rx="52" ry="8" fill="rgba(16,185,129,0.25)" />
           <rect x="84" y="190" width="20" height="42" rx="6" fill="#1e293b" />
           <rect x="116" y="190" width="20" height="42" rx="6" fill="#1e293b" />
@@ -855,31 +965,32 @@
           <path d="M152,138 Q158,168 131,174" stroke="#1e3a8a" stroke-width="16" stroke-linecap="round" fill="none" />
           <circle cx="92" cy="174" r="8.5" fill="#fed7aa" stroke="#d97706" stroke-width="1.5" />
           <circle cx="128" cy="174" r="8.5" fill="#fed7aa" stroke="#d97706" stroke-width="1.5" />
-        </svg>
+        </svg></div></div>
+        </div>
+
+        <h2 class="logo-title">
+          <span class="lt-super">⚡ SUPER ⚡</span>
+          <span class="lt-main">อ.เนตร</span>
+          <span class="lt-sub">พิชิตไนโตรเจน</span>
+        </h2>
+
+        <div class="start-card">
+          <div class="sc-head"><span>📋 จำลำดับและปริมาณให้แม่น!</span><span class="warn">ตัวหลอกเปลี่ยนเลขนิดเดียว 💥</span></div>
+          <div id="step-grid" class="step-grid"></div>
+          <div class="feat-row">
+            <div class="feat2"><b>❤️×3</b>พลาด +5 วิ</div>
+            <div class="feat2"><b>🎭</b>ตัวหลอกเนียน</div>
+            <div class="feat2"><b>🌪️</b>ลมกระโชก</div>
+            <div class="feat2"><b>🫨</b>แกว่งห้ามหยุด</div>
+          </div>
+          <button class="btn green big shine" onclick="startGame()">🚀 เริ่มทดลองเลย!</button>
+          <div class="sub-row">
+            <button class="btn soft" onclick="toggleLeaderboardModal()">🏆 ทำเนียบ Top 5</button>
+            <button class="btn soft" onclick="toggleGuideModal()">📋 วิธีเล่น</button>
+          </div>
+          <div id="start-best" class="start-best"></div>
+        </div>
       </div>
-
-      <h2 class="title-xl">Super อ.เนตร <span>พิชิตไนโตรเจน</span></h2>
-      <p class="desc">ช่วย <b>อ.เนตร</b> แตะเลือกอุปกรณ์และน้ำยาที่ลอยไปมาให้ถูกลำดับครบ <b>7 ขั้นตอน</b> ระวังของปลอมในครัว! หยิบผิดห้องแลปจะ<b>ระเบิด</b> 💥</p>
-
-      <div class="features">
-        <div class="feat"><b>❤️❤️❤️</b>พลาดได้ 2 ครั้ง<br>(โดนบวก 3 วิ)</div>
-        <div class="feat"><b>🫨</b>มินิเกม<br>แกว่งขวด</div>
-        <div class="feat"><b>⭐⭐⭐</b>ยิ่งไวยิ่งได้<br>ดาวเยอะ</div>
-      </div>
-
-      <div class="steps-mini">
-        <div class="hd">📋 ลำดับขั้นตอนการทดลองที่ถูกต้อง</div>
-        <div class="row"><span class="n">1</span>เตรียม ขวดทดสอบ</div>
-        <div class="row"><span class="n">2</span>ตักดินใส่ขวดทดสอบ 1 ช้อน</div>
-        <div class="row"><span class="n">3</span>เติมน้ำยา N-1 (3 มล.)</div>
-        <div class="row"><span class="n">4</span>เติมน้ำยา N-2 (1 มล.)</div>
-        <div class="row"><span class="n">5</span>ปิดฝา แกว่งเบาๆ 5 นาที</div>
-        <div class="row"><span class="n">6</span>เติมน้ำยา N-3 (10 มล.)</div>
-        <div class="row"><span class="n">7</span>กรองด้วยกระดาษกรอง ใส่ขวดกรอง</div>
-      </div>
-
-      <button class="btn green" onclick="startGame()">🚀 เริ่มทดลองเลย!</button>
-      <button class="btn soft" onclick="toggleLeaderboardModal()">🏆 ดูทำเนียบผู้พิชิตไนโตรเจน (Top 5)</button>
     </div>
   </div>
 
@@ -962,7 +1073,7 @@
         <button class="x-btn" onclick="toggleGuideModal()">✕</button>
       </div>
       <div id="guide-list"></div>
-      <div class="guide-tip">💡 <b>เคล็ดลับ:</b> หยิบผิดจะเสีย ❤️ 1 ดวงและโดนบวกเวลา 3 วินาที เสียครบ 3 ดวงห้องแลประเบิด! ถ้าหาไม่เจอนานๆ การ์ดที่ถูกจะเรืองแสงเป็นคำใบ้</div>
+      <div class="guide-tip">💡 <b>เคล็ดลับ:</b> หยิบผิดจะเสีย ❤️ 1 ดวงและโดนบวกเวลา 5 วินาที เสียครบ 3 ดวงห้องแลประเบิด! ระวัง <b>ตัวหลอกเนียน</b> ที่ชื่อเหมือนแต่ปริมาณผิด และ <b>ลมกระโชก</b> ที่ทำให้การ์ดพุ่งเร็ว ถ้าหาไม่เจอนานๆ การ์ดที่ถูกจะเรืองแสง</div>
       <button class="btn green" style="font-size:17px" onclick="toggleGuideModal()">เข้าใจแล้ว ลุยต่อ!</button>
     </div>
   </div>
@@ -987,7 +1098,8 @@
   // ==========================================
   let audioCtx = null;
   let isSoundOn = store.get('ajarn_net_sound') !== 'off';
-  $('sound-icon').textContent = isSoundOn ? '🔊' : '🔇';
+  const paintSoundIcons = () => document.querySelectorAll('.snd-ico').forEach(e => e.textContent = isSoundOn ? '🔊' : '🔇');
+  paintSoundIcons();
 
   function initAudio() {
     try {
@@ -1003,7 +1115,7 @@
   function toggleSound() {
     isSoundOn = !isSoundOn;
     store.set('ajarn_net_sound', isSoundOn ? 'on' : 'off');
-    $('sound-icon').textContent = isSoundOn ? '🔊' : '🔇';
+    paintSoundIcons();
     if (isSoundOn) { initAudio(); playTone(523.25, 'sine', 0.1, 0.15); }
   }
 
@@ -1081,19 +1193,19 @@
   };
 
   const STEPS_DATA = [
-    { step: 1, id: 'step_1', name: 'ขวดทดสอบ', sub: 'Test Bottle', icon: '🧪', pal: 'sky',
+    { step: 1, id: 'step_1', short: 'ขวดทดสอบ', name: 'ขวดทดสอบ', sub: 'Test Bottle', icon: '🧪', pal: 'sky',
       successMsg: 'วางขวดทดสอบเรียบร้อย! พร้อมใส่ตัวอย่างดิน', speech: 'เยี่ยม! ขวดทดสอบพร้อมแล้วครับ' },
-    { step: 2, id: 'step_2', name: 'ตักดิน 1 ช้อน', sub: 'ใส่ขวดทดสอบ', icon: '🥄🟫', pal: 'brown',
+    { step: 2, id: 'step_2', short: 'ดิน 1 ช้อน', name: 'ตักดิน 1 ช้อน', sub: 'ใส่ขวดทดสอบ', icon: '🥄🟫', pal: 'brown',
       successMsg: 'ตักดินตัวอย่างใส่ขวดทดสอบ 1 ช้อนพอดีเป๊ะ!', speech: 'ตักดิน 1 ช้อน ใส่ลงไปเลย!' },
-    { step: 3, id: 'step_3', name: 'น้ำยา N-1 (3 มล.)', sub: 'Reagent N-1', icon: '💧🔵', pal: 'blue',
+    { step: 3, id: 'step_3', short: 'N-1 3 มล.', name: 'น้ำยา N-1 (3 มล.)', sub: 'Reagent N-1', icon: '💧🔵', pal: 'blue',
       successMsg: 'เติมน้ำยา N-1 ปริมาตร 3 มล. ลงในขวดทดสอบแล้ว!', speech: 'เติม N-1 ลงไป 3 มล. สีสวยเลย' },
-    { step: 4, id: 'step_4', name: 'น้ำยา N-2 (1 มล.)', sub: 'Reagent N-2', icon: '💧🟡', pal: 'yellow',
+    { step: 4, id: 'step_4', short: 'N-2 1 มล.', name: 'น้ำยา N-2 (1 มล.)', sub: 'Reagent N-2', icon: '💧🟡', pal: 'yellow',
       successMsg: 'หยดน้ำยา N-2 ปริมาตร 1 มล. เพิ่มลงไปเรียบร้อย!', speech: 'ตามด้วย N-2 อีก 1 มล. ครับ!' },
-    { step: 5, id: 'step_5', name: 'ปิดฝา & แกว่ง 5 นาที', sub: 'Cap & Shake', icon: '🔴👋', pal: 'rose',
+    { step: 5, id: 'step_5', short: 'ปิดฝา แกว่ง 5 นาที', name: 'ปิดฝา & แกว่ง 5 นาที', sub: 'Cap & Shake', icon: '🔴👋', pal: 'rose',
       successMsg: 'ปิดฝาแน่นหนา แกว่งเบาๆ 5 นาที สารละลายเข้ากันดีมาก!', speech: 'เขย่าเบาๆ 5 นาที ให้เข้ากัน~' },
-    { step: 6, id: 'step_6', name: 'น้ำยา N-3 (10 มล.)', sub: 'Reagent N-3', icon: '🧪🟢', pal: 'teal',
+    { step: 6, id: 'step_6', short: 'N-3 10 มล.', name: 'น้ำยา N-3 (10 มล.)', sub: 'Reagent N-3', icon: '🧪🟢', pal: 'teal',
       successMsg: 'เติมน้ำยา N-3 ปริมาตร 10 มล. เริ่มเปลี่ยนสีแล้ว!', speech: 'ใส่น้ำยา N-3 อีก 10 มล.!' },
-    { step: 7, id: 'step_7', name: 'กระดาษกรอง & ขวดกรอง', sub: 'Filter Paper & Flask', icon: '⏳⚗️', pal: 'emerald',
+    { step: 7, id: 'step_7', short: 'กรองใส่ขวดกรอง', name: 'กระดาษกรอง & ขวดกรอง', sub: 'Filter Paper & Flask', icon: '⏳⚗️', pal: 'emerald',
       successMsg: 'กรองของเหลวทั้งหมดลงขวดกรองสำเร็จ! ได้สารละลายสีเขียวสดใส!', speech: 'ไชโย! ไนโตรเจนสูงมากครับ!' }
   ];
 
@@ -1124,13 +1236,47 @@
       funnyReason: 'เปรี้ยวจี๊ดจนค่า pH พุ่งทะลุปรอท!' }
   ];
 
+
+  // ตัวหลอกเนียน: หน้าตาเหมือนของจริง แต่ปริมาณ/ชื่อผิด
+  const LOOKALIKES = [
+    { id: 'fake_1a', forStep: 1, name: 'ขวดทดสอบร้าว', sub: 'Cracked Bottle', icon: '🧪💔', pal: 'sky',
+      funnyReason: 'ขวดร้าว! น้ำยารั่วเต็มโต๊ะ อ.เนตร ลื่นหกล้ม!' },
+    { id: 'fake_2a', forStep: 2, name: 'ตักดิน 3 ช้อน', sub: 'ใส่ขวดทดสอบ', icon: '🥄🟫', pal: 'brown',
+      funnyReason: 'ดินเยอะเกิน! สูตรต้องแค่ 1 ช้อนเท่านั้นครับ' },
+    { id: 'fake_2b', forStep: 2, name: 'ตักทราย 1 ช้อน', sub: 'ใส่ขวดทดสอบ', icon: '🥄🟨', pal: 'yellow',
+      funnyReason: 'นั่นทรายชายหาดครับ ไม่ใช่ดินตัวอย่าง!' },
+    { id: 'fake_3a', forStep: 3, name: 'น้ำยา N-1 (5 มล.)', sub: 'Reagent N-1', icon: '💧🔵', pal: 'blue',
+      funnyReason: 'N-1 ต้องแค่ 3 มล. ใส่ 5 มล. ล้นขวดเลย!' },
+    { id: 'fake_3b', forStep: 3, name: 'น้ำยา N-7 (3 มล.)', sub: 'Reagent N-7', icon: '💧🟣', pal: 'purple',
+      funnyReason: 'น้ำยา N-7 ไม่มีในชุดทดสอบนะครับ ไปเอามาจากไหน!' },
+    { id: 'fake_4a', forStep: 4, name: 'น้ำยา N-2 (10 มล.)', sub: 'Reagent N-2', icon: '💧🟡', pal: 'yellow',
+      funnyReason: 'N-2 แค่ 1 มล. พอครับ ใส่ 10 มล. ฟองพุ่งเลย!' },
+    { id: 'fake_4b', forStep: 4, name: 'น้ำยา N-1 (1 มล.)', sub: 'Reagent N-1', icon: '💧🔵', pal: 'blue',
+      funnyReason: 'สลับขวดแล้ว! ขั้นนี้ต้องเป็น N-2 ครับ' },
+    { id: 'fake_5a', forStep: 5, name: 'เขย่าแรงๆ 5 วินาที', sub: 'Shake Hard', icon: '🔴💪', pal: 'rose',
+      funnyReason: 'ต้องแกว่ง "เบาๆ 5 นาที" เขย่าแรงจนฝาเด้งเลย!' },
+    { id: 'fake_5b', forStep: 5, name: 'เปิดฝา & แกว่ง 5 นาที', sub: 'Open & Shake', icon: '⭕👋', pal: 'rose',
+      funnyReason: 'ลืมปิดฝา! น้ำยากระเด็นใส่แว่น อ.เนตร!' },
+    { id: 'fake_6a', forStep: 6, name: 'น้ำยา N-3 (1 มล.)', sub: 'Reagent N-3', icon: '🧪🟢', pal: 'teal',
+      funnyReason: 'N-3 ต้อง 10 มล. ใส่น้อยไปสีไม่ขึ้นเลย!' },
+    { id: 'fake_6b', forStep: 6, name: 'น้ำยา N-3 (100 มล.)', sub: 'Reagent N-3', icon: '🧪🟢', pal: 'teal',
+      funnyReason: '100 มล.! ขวดทดสอบใบนิดเดียวล้นท่วมโต๊ะ!' },
+    { id: 'fake_7a', forStep: 7, name: 'ทิชชู & ขวดกรอง', sub: 'Tissue & Flask', icon: '🧻⚗️', pal: 'emerald',
+      funnyReason: 'ทิชชูขาดยุ่ย! ต้องใช้กระดาษกรองครับ' },
+    { id: 'fake_7b', forStep: 7, name: 'กระดาษกรอง & แก้วน้ำ', sub: 'Filter & Glass', icon: '⏳🥛', pal: 'emerald',
+      funnyReason: 'ต้องกรองใส่ "ขวดกรอง" ไม่ใช่แก้วน้ำดื่มครับ!' }
+  ];
+
   // ==========================================
   // 3. สถานะเกม
   // ==========================================
   const MAX_LIVES = 3;
-  const PENALTY_SEC = 3;
-  const SHAKE_TAPS = 16;
-  const HINT_AFTER_MS = 9000;
+  const PENALTY_SEC = 5;
+  const SHAKE_TAPS = 22;
+  const HINT_AFTER_MS = 14000;
+  const GUST_MS = 1800;
+  let nextGustAt = 0;
+  let gustStart = -1e9;
 
   let currentStep = 1;
   let isGameActive = false;
@@ -1202,6 +1348,7 @@
     setSpeech('เลือกขวดทดสอบก่อนเลยครับ! 🧪');
     resetWorkbench();
     fx.parts = [];
+    fx.confettiUntil = 0;
     $('pop-layer').innerHTML = '';
 
     renderLives();
@@ -1210,6 +1357,8 @@
     gameStartTime = performance.now();
     stepStartTime = gameStartTime;
     lastPickTime = gameStartTime;
+    nextGustAt = gameStartTime + rand(7000, 9500);
+    gustStart = -1e9;
 
     requestAnimationFrame(() => {
       computeBounds();
@@ -1252,7 +1401,7 @@
     g.classList.add('hidden'); g.classList.remove('bottle-shaking');
     ['layer-soil', 'layer-n1', 'layer-n2', 'layer-n3', 'bottle-cap', 'bottle-bubbles', 'filtering-flask-group']
       .forEach(id => $(id).classList.add('hidden'));
-    $('workbench-label').textContent = 'โต๊ะทดลอง: ว่างเปล่า';
+    $('workbench-label').textContent = 'โต๊ะทดลองว่างเปล่า';
   }
 
   function benchPop() {
@@ -1267,7 +1416,7 @@
     if (step === 1) {
       $('stage-empty').classList.add('hidden');
       g.classList.remove('hidden');
-      label.textContent = 'โต๊ะทดลอง: ขวดทดสอบพร้อมแล้ว';
+      label.textContent = 'ขวดทดสอบพร้อมแล้ว';
     } else if (step === 2) {
       $('layer-soil').classList.remove('hidden');
       label.textContent = 'ใส่ดินตัวอย่าง 1 ช้อน';
@@ -1314,8 +1463,21 @@
   function maxDecoysFor(remainingSteps) {
     const area = (bounds.maxX - bounds.minX) * (bounds.maxY - bounds.minY);
     const cw = parseFloat(layer.style.getPropertyValue('--card-w')) || 110;
-    const capacity = Math.floor(area / (cw * 78 * 2.1));
-    return Math.max(4, Math.min(8, capacity - remainingSteps));
+    const capacity = Math.floor(area / (cw * 78 * 2.0));
+    return Math.max(5, Math.min(10, capacity - remainingSteps));
+  }
+
+  // เลือกตัวหลอกเนียนสำหรับขั้นปัจจุบันและขั้นถัดไป
+  function lookalikesToAdd(presentIds, total) {
+    const cap = total >= 8 ? 3 : 2;
+    const out = [];
+    let have = floatingEntities.filter(e => e.item.forStep).length;
+    for (let st = currentStep; st <= Math.min(7, currentStep + 2) && have + out.length < cap; st++) {
+      const forThis = LOOKALIKES.filter(l => l.forStep === st);
+      if (forThis.some(l => presentIds.has(l.id))) continue;
+      out.push(pick(forThis));
+    }
+    return out;
   }
 
   function makeCard(item) {
@@ -1352,7 +1514,7 @@
     x = best.x; y = best.y;
 
     const narrow = bounds.w < 500;
-    const speed = (narrow ? 62 : 92) + rand(0, 28);
+    const speed = (narrow ? 70 : 100) + rand(0, 30);
     const angle = rand(0, Math.PI * 2);
     const ent = { el, item, x, y, w, h, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed };
     el.style.transform = `translate3d(${x}px,${y}px,0)`;
@@ -1370,27 +1532,39 @@
     layer.innerHTML = '';
     floatingEntities = [];
     const remainingSteps = STEPS_DATA.filter(s => s.step >= currentStep);
-    const decoys = [...DECOY_ITEMS].sort(() => Math.random() - 0.5).slice(0, maxDecoysFor(remainingSteps.length));
-    [...remainingSteps, ...decoys].sort(() => Math.random() - 0.5).forEach(spawnEntity);
+    const total = maxDecoysFor(remainingSteps.length);
+    const fakes = lookalikesToAdd(new Set(), total);
+    const foods = [...DECOY_ITEMS].sort(() => Math.random() - 0.5).slice(0, Math.max(2, total - fakes.length));
+    [...remainingSteps, ...fakes, ...foods].sort(() => Math.random() - 0.5).forEach(spawnEntity);
   }
 
   function topUpDecoys() {
     if (!isGameActive) return;
+    // ตัวหลอกเนียนของขั้นที่ผ่านไปแล้ว ค่อยๆ หายไป
+    floatingEntities.filter(e => e.item.forStep && e.item.forStep < currentStep).forEach(e => {
+      removeEntity(e);
+      e.el.classList.add('gone');
+      e.el.style.opacity = '0';
+      setTimeout(() => e.el.remove(), 450);
+    });
     const remaining = STEPS_DATA.length - currentStep + 1;
-    const want = maxDecoysFor(remaining);
+    const total = maxDecoysFor(remaining);
     const present = new Set(floatingEntities.map(e => e.item.id));
+    lookalikesToAdd(present, total).forEach(spawnEntity);
     let have = floatingEntities.filter(e => !e.item.step).length;
     const pool = DECOY_ITEMS.filter(d => !present.has(d.id)).sort(() => Math.random() - 0.5);
-    while (have < want && pool.length) { spawnEntity(pool.pop()); have++; }
+    while (have < total && pool.length) { spawnEntity(pool.pop()); have++; }
   }
 
   function removeEntity(ent) {
     floatingEntities = floatingEntities.filter(e => e !== ent);
   }
 
-  function moveEntities(dt) {
+  function moveEntities(dt, now) {
     const b = bounds;
-    const mul = 1 + (currentStep - 1) * 0.08;
+    const gt = (now - gustStart) / GUST_MS;
+    const gust = gt >= 0 && gt < 1 ? 1.3 * (1 - gt) : 0;
+    const mul = (1 + (currentStep - 1) * 0.12) * (1 + gust);
     const list = floatingEntities;
 
     for (const e of list) {
@@ -1602,11 +1776,15 @@
   let lastMotionTap = 0;
   let lastMag = 0;
   let motionEnabled = false;
+  let lastShakeTap = 0;
+  let lastShakePaint = 0;
 
   function startShakeGame() {
     shakeActive = true;
     isPaused = true;
     shakeProgress = 0;
+    lastShakeTap = performance.now() + 800;
+    $('shake-cta').classList.remove('shake-cta-warn');
     layer.classList.add('dim');
     $('test-bottle-group').classList.remove('bottle-shaking');
     $('shaker').classList.remove('hidden');
@@ -1640,6 +1818,9 @@
   function shakeTap() {
     if (!shakeActive) return;
     shakeProgress = Math.min(1, shakeProgress + 1 / SHAKE_TAPS);
+    lastShakeTap = performance.now();
+    const cta = $('shake-cta');
+    cta.textContent = '👆 แตะรัวๆ!'; cta.classList.remove('shake-cta-warn');
     shakeDir *= -1;
     const bottle = $('shake-bottle');
     bottle.classList.remove('l', 'r');
@@ -1653,10 +1834,19 @@
     if (shakeProgress >= 1) finishShake();
   }
 
+  function decayShake(dt, now) {
+    if (now - lastShakeTap < 350 || shakeProgress <= 0) return;
+    shakeProgress = Math.max(0, shakeProgress - 0.22 * dt);
+    const cta = $('shake-cta');
+    if (!cta.classList.contains('shake-cta-warn')) { cta.textContent = '😱 อย่าหยุด! ถอยหลังแล้ว'; cta.classList.add('shake-cta-warn'); }
+    if (now - lastShakePaint > 80) { renderShake(); lastShakePaint = now; }
+  }
+
   function finishShake() {
     shakeActive = false;
     $('shake-bottle').classList.remove('l', 'r');
     $('shake-cta').textContent = '✅ ครบ 5 นาทีแล้ว!';
+    $('shake-cta').classList.remove('shake-cta-warn');
     [784, 988, 1175].forEach((f, i) => playTone(f, 'triangle', 0.25, 0.2, i * 0.08));
     vibrate([30, 30, 30]);
     const myRound = roundId;
@@ -1665,6 +1855,7 @@
       hideShaker();
       isPaused = false;
       lastPickTime = performance.now();
+      nextGustAt = performance.now() + 4500;
       setBanner('ok', '✨ แกว่งครบ 5 นาที!', 'สารละลายเข้ากันดีมาก ไปขั้นต่อไปกัน!');
       advanceStep();
     }, 650);
@@ -1712,7 +1903,7 @@
     let stars = 3;
     if (mistakes >= 1) stars--;
     if (mistakes >= 2) stars--;
-    if (finalSec > 40) stars--;
+    if (finalSec > 45) stars--;
     stars = Math.max(1, stars);
     const titles = {
       3: '🧑‍🔬 นักวิทยาศาสตร์ดินระดับเทพ! สมบูรณ์แบบ',
@@ -1941,6 +2132,22 @@
     setTimeout(() => el.remove(), 1000);
   }
 
+  // ลมกระโชก: การ์ดเปลี่ยนทิศและพุ่งเร็วขึ้นชั่วครู่
+  function triggerGust(now) {
+    gustStart = now;
+    nextGustAt = now + rand(6500, 10000);
+    floatingEntities.forEach(e => {
+      const sp = Math.hypot(e.vx, e.vy);
+      const a = rand(0, Math.PI * 2);
+      e.vx = Math.cos(a) * sp; e.vy = Math.sin(a) * sp;
+    });
+    popText(fx.w / 2, bounds.minY + 40, '🌪️ ลมกระโชก!', 'wind');
+    playNoise(1.1, 0.22, 2500, 200);
+    vibrate(40);
+    arena.classList.remove('windy'); void arena.offsetWidth; arena.classList.add('windy');
+    setTimeout(() => arena.classList.remove('windy'), 1700);
+  }
+
   // ==========================================
   // 12. ลูปหลัก
   // ==========================================
@@ -1950,7 +2157,12 @@
     const dt = Math.min(0.05, (now - lastFrame) / 1000);
     lastFrame = now;
     if (isGameActive) {
-      if (!isPaused) { moveEntities(dt); checkHint(now); }
+      if (!isPaused) {
+        moveEntities(dt, now);
+        checkHint(now);
+        if (currentStep >= 2 && now >= nextGustAt) triggerGust(now);
+      }
+      if (shakeActive) decayShake(dt, now);
       if (now - lastTimerPaint > 90) {
         $('timer-display').textContent = formatTimerHUD(elapsedNow());
         lastTimerPaint = now;
@@ -2121,7 +2333,29 @@
     if (opening) fetchLeaderboard(true);
   }
 
+  // หน้าแรก: ตารางขั้นตอน + ของลอยตกแต่ง + สถิติ
+  function renderStartScreen() {
+    $('step-grid').innerHTML = STEPS_DATA.map((s, i) => {
+      const [c, cl, cd] = PALETTE[s.pal];
+      return `<div class="tile" style="--c:${c};--cl:${cl};--cd:${cd};animation-delay:${200 + i * 70}ms"><span class="no">${s.step}</span><div class="ti">${s.icon}</div><div class="tl">${s.short}</div></div>`;
+    }).join('') + `<div class="tile goal" style="--c:#16a34a;--cl:#dcfce7;--cd:#15803d;animation-delay:690ms"><span class="no">✓</span><div class="ti">🌱</div><div class="tl">เขียวเข้ม = N สูง!</div></div>`;
+
+    const emojis = ['🧪', '💧', '🌱', '⚗️', '🍃', '🫧', '🌿', '✨', '🔬', '🟢'];
+    const dl = $('drift-layer');
+    dl.innerHTML = '';
+    for (let i = 0; i < 16; i++) {
+      const sp = document.createElement('span');
+      sp.textContent = emojis[i % emojis.length];
+      const dur = rand(9, 18);
+      sp.style.cssText = `left:${rand(0, 96)}%;font-size:${rand(18, 36).toFixed(0)}px;animation-duration:${dur}s;animation-delay:${-rand(0, dur)}s;--r:${rand(-200, 200).toFixed(0)}deg`;
+      dl.appendChild(sp);
+    }
+    const best = parseFloat(store.get(BEST_TIME_KEY));
+    $('start-best').innerHTML = isNaN(best) ? '🎯 ยังไม่มีสถิติ มาเป็นผู้พิชิตคนแรกกันเลย!' : `🏆 สถิติเร็วที่สุดตอนนี้: <b>${best.toFixed(1)} วินาที</b> ล้มได้ไหม?`;
+  }
+
   // เริ่มต้น
+  renderStartScreen();
   renderLives();
   renderTrack(1);
   updateGuideList();
